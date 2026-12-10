@@ -96,6 +96,17 @@ and descriptions.
 
 The application also displays unique categories,
 unique transaction dates, and the total number of transactions.
+The transaction history feature also allows users to filter
+financial records using the following options:
+
+- View all transactions
+- View income only
+- View expenses only
+- Filter transactions by category
+- Return to the main menu
+
+This feature uses list comprehensions, conditional statements,
+and input validation to filter financial records.
 
 ### 7. Exit and Save Financial Data
 

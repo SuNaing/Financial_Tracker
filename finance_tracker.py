@@ -269,7 +269,7 @@ def convert_currency(manager):
     except (KeyError, ValueError, TypeError):
         print("Unable to process currency exchange data.")
         
-# Option 6: View transaction history
+# Option 6: View and filter transaction history
 
 def view_transactions(manager):
     print("\n--- Transaction History ---")
@@ -278,18 +278,75 @@ def view_transactions(manager):
         print("No transactions found.")
         return
 
-    for number, transaction in enumerate(manager.transactions, start=1):
-        print(f"{number}. {transaction}")
+    while True:
+        print("\n1. View All Transactions")
+        print("2. View Income Only")
+        print("3. View Expenses Only")
+        print("4. Filter by Category")
+        print("5. Return to Main Menu")
 
-    print(f"\nTotal transactions: {len(manager.transactions)}")
+        choice = input("Enter your choice: ").strip()
 
-    print("Categories used:")
-    for category in sorted(manager.categories_used):
-        print(f"- {category}")
+        if choice == "1":
+            filtered_transactions = manager.transactions
 
-    print("Transaction dates:")
-    for date in sorted(manager.dates_used):
-        print(f"- {date}")
+        elif choice == "2":
+            filtered_transactions = [
+                transaction
+                for transaction in manager.transactions
+                if transaction.transaction_type == "income"
+            ]
+
+        elif choice == "3":
+            filtered_transactions = [
+                transaction
+                for transaction in manager.transactions
+                if transaction.transaction_type == "expense"
+            ]
+
+        elif choice == "4":
+            print("\nAvailable categories:")
+
+            for category in sorted(manager.categories_used):
+                print(f"- {category}")
+
+            selected_category = input(
+                "Enter category: "
+            ).strip().lower()
+
+            filtered_transactions = [
+                transaction
+                for transaction in manager.transactions
+                if transaction.category.lower() == selected_category
+            ]
+
+        elif choice == "5":
+            break
+
+        else:
+            print("Invalid choice. Please select 1 to 5.")
+            continue
+
+        if not filtered_transactions:
+            print("No matching transactions found.")
+            continue
+
+        print("\n--- Transaction Results ---")
+
+        for number, transaction in enumerate(
+            filtered_transactions, start=1
+        ):
+            print(f"{number}. {transaction}")
+
+        print(f"\nTotal transactions: {len(filtered_transactions)}")
+
+        print("\nCategories used:")
+        for category in sorted(manager.categories_used):
+            print(f"- {category}")
+
+        print("\nTransaction dates:")
+        for date in sorted(manager.dates_used):
+            print(f"- {date}")
         
 
 # Save financial data to JSON
